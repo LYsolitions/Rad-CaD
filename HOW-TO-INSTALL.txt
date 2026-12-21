@@ -1,0 +1,69 @@
+RaD-CaD on your iPhone, with no computer
+========================================
+
+WHAT THIS IS
+A Home Screen app: the same RaD-CaD viewer, installed from Safari. It opens
+STEP, IGES, BREP and Parasolid X_T (text) files, works with no internet after
+the first start, and does not expire.
+
+Apple does not allow an app file (.ipa) to be installed from the phone alone.
+This is the free way that needs no computer. (TestFlight would need a paid
+Apple Developer account, 99 US dollars a year.)
+
+YOU NEED
+- an iPhone with iOS 16.4 or later
+- a free GitHub account (github.com, "Sign up")
+- about 15 minutes, once
+
+PART 1. PUT THE FILES ON A WEB PAGE (once)
+1. Unzip: in the Files app tap RaD-CaD-HomeScreen-app.zip. A folder appears.
+2. In Safari open github.com and sign in. Tap the + (or the menu) and choose
+   New repository.
+3. Name it radcad. Choose Public (free web pages need a public repository).
+   Turn on "Add a README file". Tap Create repository.
+4. In the repository tap Add file, then Upload files, then choose your files.
+   Open the unzipped folder, tap Select, Select All, then Open. All 8 files
+   must be there: index.html, sw.js, manifest.webmanifest, icon-192.png,
+   icon-512.png, apple-touch-icon.png, THIRD-PARTY-NOTICES.txt and this
+   guide. The big file (13 MB) takes a minute. Then tap Commit changes.
+5. Tap Settings, then Pages (under "Code and automation"). Under "Build and
+   deployment" set Source to "Deploy from a branch", Branch to main, folder to
+   "/ (root)", and tap Save.
+6. Wait 1 to 3 minutes, then refresh that page. It shows "Your site is live
+   at https://YOURNAME.github.io/radcad/". Copy that address.
+
+PART 2. INSTALL
+7. Open the address in Safari. Wait until RaD-CaD shows its sample part.
+   The first load is about 13 MB.
+8. Tap Share (the square with an arrow), then Add to Home Screen, then Add.
+9. Open RaD-CaD from the Home Screen. Keep it open for half a minute the
+   first time with internet on, so it can store itself for offline use.
+
+USING IT
+- Open: the blue Open button at the top. Pick a file from Files (iCloud Drive
+  or On My iPhone). X_T files (.x_t) are read by the built-in reader in a
+  second or two. If some faces cannot be read the app says how many.
+- Save: DXF drawings, snapshots and CSV tables open the iPhone share sheet.
+  Choose Save to Files.
+- Your CAD files never leave the phone. The web page only holds the viewer.
+- It is a web app, so Files and Mail do not offer "Open in RaD-CaD". Use the
+  Open button inside the app.
+- Binary Parasolid files (.x_b) are not supported: save the part as text X_T
+  or STEP in your CAD program.
+
+UPDATING
+Upload a new set of files the same way (same names replace the old ones).
+The app picks up the new version the next time you open it with internet on:
+close it fully and open it twice.
+
+IF SOMETHING GOES WRONG
+- No "Upload files" entry: tap the three dots next to Add file, or open the
+  repository in Safari with "Request Desktop Website" (the aA button).
+- The page shows 404: Pages needs a minute, and the repository must be Public.
+  Check Settings, Pages, that Source is "Deploy from a branch" and main.
+- The picker greys out an X_T file: tap Browse at the bottom of the picker
+  and pick it from there.
+- A part opens but looks wrong: take a screenshot and tell Claude.
+
+Not tried on a real iPhone: this app was tested in a desktop browser that
+imitates an iPhone, not in iPhone Safari itself.
