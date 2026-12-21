@@ -6,12 +6,107 @@ texts follow. They are used unmodified, except where it says otherwise.
   1. three.js r128 and its OrbitControls            MIT
   2. occt-import-js 0.0.23 with Open CASCADE        LGPL-2.1
   3. pdf.js 3.11.174                                Apache-2.0
-  4. parasolid-kit 0.4.3 (the X_T reader is a       MIT AND Apache-2.0
-     JavaScript port of its text-format reader)
+  4. parasolid-kit 0.4.3 (the X_T and X_B readers   MIT AND Apache-2.0
+     are JavaScript ports of its text-format and
+     binary-format readers)
 
-The page contains these libraries as separate script blocks (and the
-OpenCascade WebAssembly module as a separate data block), so each can be
-replaced with another build of the same library, as the LGPL asks.
+  Added in 3.10.0, Home Screen app only, each a separate file that the
+  app downloads once and keeps in its own storage:
+  5. opencascade.js 2.0.0-beta.b5ff984 with         LGPL-2.1-only
+     Open CASCADE (the editing engine of the AI
+     box, file oc-engine.bin)
+  6. tesseract.js-core 5.1.1 with Tesseract OCR,    Apache-2.0
+     and the English language data (the text
+     reader for engravings, file oc-ocr.bin)
+
+The page contains the first four libraries as separate script blocks (and
+the OpenCascade WebAssembly module of item 2 as a separate data block), so
+each can be replaced with another build of the same library, as the LGPL
+asks. Items 5 and 6 are separate files next to the page (see their sections
+below for how to replace them).
+
+CODE WRITTEN FOR RaD-CaD (no third-party code in it)
+  The STL reader, the DXF reader, the TIFF decoder, the 2D drawing viewer,
+  the network lock, the saved-files library with its backup format, the AI box
+  command interpreter and the drawing comparison are original to RaD-CaD.
+  So is the editing program that drives OpenCascade in the AI box on the
+  phone (a JavaScript port of the Python editing program in the Windows
+  installer) and the small programs that start the engine and the text reader.
+  Version 3.10.0 added two third-party components, items 5 and 6, as separate
+  downloaded files. It added no third-party code to the page itself, except
+  the generated JavaScript loader that belongs to item 5 (see its section).
+  Version 3.12.0 added no third-party component. The notes with an arrow that
+  the AI box makes to describe a change (in English or Hebrew) are code
+  written for RaD-CaD.
+  Version 3.13.0 added no third-party component. Adding to a drawing the
+  dimensions that it lacks (reading the lines of a drawing page, detecting
+  how its dimensions are drawn, placing the new ones and saving them into the
+  PDF as an incremental update) is code written for RaD-CaD. The PDF is not
+  written by a library: pdf.js (item 3) only reads the page, and RaD-CaD
+  writes the added part of the file itself.
+  Version 3.14.0 hid the list of fillets and chamfers in the left panel,
+  added the Show / Hide menu and the Lines tool (measuring from a line, the
+  midpoint of an edge, a face or a hole). All of it is code written for
+  RaD-CaD and added no component.
+  Version 3.15.0 added "To drawing": a dimension measured on the model is
+  drawn into one view of the PDF drawing, a section view included, and the
+  drawing can be saved as a PDF with a new revision appended. All of it is
+  code written for RaD-CaD and added no component. The PDF is written by
+  RaD-CaD itself; pdf.js (item 3) only reads it.
+  Version 3.16.0 added tolerances (bilateral, symmetric, limits, MAX and
+  MIN) to the dimensions that "To drawing" puts on a PDF drawing. All of it
+  is code written for RaD-CaD and added no component; the PDF is still
+  written by RaD-CaD itself.
+  Version 3.17.0 let the built-in X_T reader accept a Parasolid file whose
+  schema family is newer than the ones it was checked on (it is read with the
+  layouts of the newest known family; the file's own embedded schema still
+  applies) and added a cut through the middle of the part for TOP, FRONT and
+  SIDE. All of it is code written for RaD-CaD and added no component.
+  Version 3.18.0 joins faces that the CAD file wrote as pieces of one round
+  surface (a hole, boss or pin cut into two or three faces, a countersink, a
+  ball, a ring-shaped fillet) into one face when they lie on the same surface
+  and touch along an edge, and lets the editing engine take such pieces of a hole
+  or boss together. It is code written for RaD-CaD and adds no component.
+  Version 3.18.1 joins more of the faces that a CAD file writes as pieces of one
+  round surface (pieces cut at uneven angles, thin pieces, the cone of a small
+  chamfer, a ball or a ring), and reads a very narrow strip of a cone as a cone
+  and not as a ball. It also makes the DXF reader leave out an object whose number
+  is not a number (and read a damaged header line), the X_T and X_B reader say a
+  damaged file in plain words, and the AI box refuse a text of more than 2,000
+  characters. It is code written for RaD-CaD and adds no component.
+  Version 3.19.0 shows the depth of counterbores and countersinks (in the hole
+  label, with the Ø tool, in the face card and on the drawing) and draws the
+  symbols for counterbore, countersink and depth itself, so that no font is
+  needed. It is code written for RaD-CaD and adds no component.
+  Version 3.20.0 divides every line and arc of the model into equal parts with
+  dots that can be picked for a distance, locks a distance to the horizontal or
+  vertical of the view, lets you delete the notes of holes, counterbores and
+  countersinks, and leaves out of the drawing check the threads, the dimensions
+  in notes and the numbers that the model cannot show. It is code written for
+  RaD-CaD and adds no component.
+
+NOT INCLUDED, ON PURPOSE
+  Parasolid itself. Parasolid is the modelling kernel of Siemens Industry
+  Software Inc. and is licensed by Siemens to software vendors. RaD-CaD does
+  not contain it. It reads the published text and binary transmit formats
+  (.x_t, .x_b) with its own readers, so it can show a part but cannot
+  edit it with Parasolid operations. Parasolid is a trademark of Siemens.
+  DWG. The open DWG reader that can run in a web page (LibreDWG, as the
+  libredwg-web build) is licensed under the GNU GPL, and RaD-CaD does not
+  include it. Save drawings as DXF instead.
+
+WINDOWS INSTALLER ONLY (not in the Home Screen app or the iPhone app)
+  Electron and Chromium (MIT and many others; see LICENSE.electron.txt and
+  LICENSES.chromium.html in the install folder), CPython 3.12.8 (Python
+  Software Foundation licence, resources\pytools\python\LICENSE.txt),
+  cadquery-ocp-novtk 7.9.3.1.1 (Apache-2.0, containing Open CASCADE under
+  LGPL-2.1), parasolid-kit 0.4.3 (resources\pytools\site-packages\
+  parasolid_kit-0.4.3.dist-info\licenses), tesseract.js 5.1.1 with its
+  language data (Apache-2.0, resources\ocrtools\LICENSE.md) and the
+  U3D converter used for 3D PDF export (Apache-2.0, resources\u3d\
+  LICENSE-u3d.txt). The OpenCascade code in the Windows installer is used to
+  edit models in the AI box. The Home Screen app does the same with item 5 and
+  reads engraved text with item 6, instead of the Windows pieces named here.
 
 ==============================================================================
 
@@ -1245,10 +1340,11 @@ That's all there is to it!
 
 4. parasolid-kit / parasolid-core 0.4.3 (https://github.com/monozukuri-ai/parasolid-kit)
    Copyright (c) 2026 parasolid-kit contributors. Licence: MIT AND Apache-2.0.
-   The built-in Parasolid X_T reader of RaD-CaD (the files xtparse, xtgeom, xtbrep, xtstep
-   and xtconvert inside the page) is a JavaScript port of the text-format reader of this
-   project and uses a schema catalogue generated from its compiled profiles. The port was
-   written for RaD-CaD and is not part of, or endorsed by, parasolid-kit.
+   The built-in Parasolid X_T and X_B readers of RaD-CaD (the files xtparse, xtgeom, xtbrep,
+   xtstep and xtconvert inside the page) are JavaScript ports of the text-format and
+   binary-format readers of this project and use a schema catalogue generated from its
+   compiled profiles. The ports were written for RaD-CaD and are not part of, or endorsed
+   by, parasolid-kit.
    Parasolid is a trademark of Siemens Industry Software Inc.
 
 --- MIT licence ---
@@ -1478,3 +1574,74 @@ SOFTWARE.
    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
    See the License for the specific language governing permissions and
    limitations under the License.
+
+
+==============================================================================
+
+5. opencascade.js 2.0.0-beta.b5ff984 (https://github.com/donalffons/opencascade.js)
+   Author: Sebastian Alff. Licence: GNU Lesser General Public License 2.1
+   only (the package says LGPL-2.1-only). It is Open CASCADE Technology
+   (https://dev.opencascade.org), licensed under the LGPL 2.1 with the Open
+   CASCADE exception, compiled to WebAssembly with Emscripten.
+
+   What RaD-CaD uses: the "full" build, unmodified. Its WebAssembly module
+   (opencascade.full.wasm, 50.3 million bytes) is stored gzip-compressed as
+   the separate file oc-engine.bin (13.9 million bytes), next to index.html.
+   The Home Screen app downloads it only when you press Download engine in
+   the AI box, checks its size and SHA-256, and keeps it in its own cache. It
+   is never sent anywhere. The JavaScript loader that goes with the module
+   (opencascade.full.js, generated by Emscripten, also part of this package
+   and under the same licence) is inside the page, in a text block
+   (id ocWorkerSrc) that the app turns into a background worker.
+
+   Your right to replace it: oc-engine.bin is a separate file. To run
+   RaD-CaD with a changed build of OpenCascade, make a gzip file of your
+   opencascade.full.wasm, put it next to index.html as oc-engine.bin, and
+   change the record in the page that starts with "id" and "file":
+   "oc-engine.bin" (its size, raw and sha256 values: the size of your gzip
+   file, the size of your .wasm file and the SHA-256 of your gzip file; the
+   id is the first 10 characters of the SHA-256). The app uses this record
+   to check the download. The page is plain text. Source code: the two
+   addresses above.
+
+   The licence text of this package is the same GNU LGPL 2.1 that is printed
+   in full under item 2 above (the file LICENSE of the package matches it
+   line for line, apart from the heading). The text of the Open CASCADE
+   Technology licence is also printed under item 2.
+
+
+==============================================================================
+
+6. tesseract.js-core 5.1.1 (https://github.com/naptha/tesseract.js-core)
+   Licence: Apache License 2.0 (the full text is printed under item 4 above,
+   and the file LICENSE of the package is the same text). It is Tesseract OCR
+   (https://github.com/tesseract-ocr/tesseract, Apache-2.0) compiled to
+   WebAssembly, built by the tesseract.js project from a slightly changed
+   copy of Tesseract (its README lists the changes). It also contains, built
+   in, Leptonica and image decoding code for PNG, JPEG, TIFF, WebP and GIF
+   files and zlib, each under its own permissive licence; the licence texts
+   are in the sources of tesseract.js-core, in the folder third_party of the
+   repository above.
+   English language data: the file eng.traineddata, published on npm as
+   @tesseract.js-data/eng 1.0.0 (https://github.com/naptha/tessdata; the
+   package declares the MIT licence, and the model itself is the trained
+   English model of the Tesseract project, which the Tesseract project
+   releases under the Apache License 2.0).
+
+   What RaD-CaD uses: the file tesseract-core-simd-lstm.wasm and its
+   JavaScript loader tesseract-core-simd-lstm.js (inside the page, in a text
+   block with id ocrWorkerSrc) and the English data, unmodified. The
+   WebAssembly module and the data are stored as the one separate file
+   oc-ocr.bin (4.0 million bytes) next to index.html. The Home Screen app
+   downloads it only when you press Download text reader in the Engraving
+   panel, checks its size and SHA-256, and keeps it in its own cache. The
+   phone does not use tesseract.js itself; it calls the core directly, the
+   same way tesseract.js does. (The Windows installer uses tesseract.js 5.1.1,
+   see the Windows paragraph at the top.)
+
+   Your right to replace it: oc-ocr.bin is one file made of a 4-byte length,
+   the gzip-compressed WebAssembly module, and eng.traineddata.gz unchanged.
+   Another build or another language file can be put in the same layout and
+   the record in the page that starts with "id" and "file": "oc-ocr.bin"
+   changed to match (its size and sha256 values, and the id, which is the
+   first 10 characters of the SHA-256).

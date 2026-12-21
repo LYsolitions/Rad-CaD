@@ -1,14 +1,27 @@
-RaD-CaD on your iPhone, with no computer
-========================================
+RaD-CaD 3.20.0 on your iPhone, with no computer
+===============================================
 
 WHAT THIS IS
-A Home Screen app: the same RaD-CaD viewer, installed from Safari. It opens
-STEP, IGES, BREP and Parasolid X_T (text) files, works with no internet after
-the first start, and does not expire.
+A Home Screen app: the RaD-CaD viewer, installed from Safari. After the first
+start it needs no internet at all. It refuses every network request on
+purpose, so your drawings and models cannot leave the phone. It does not
+expire.
 
 Apple does not allow an app file (.ipa) to be installed from the phone alone.
 This is the free way that needs no computer. (TestFlight would need a paid
 Apple Developer account, 99 US dollars a year.)
+
+WHAT IT OPENS
+3D models: STEP and STP, IGES and IGS, BREP, Parasolid X_T (text) and X_B
+           (binary), STL.
+Drawings and pictures (the "2D" panel): DXF, PDF, PNG, JPG, BMP, TIFF, GIF,
+           WebP. You can pan, zoom, and measure distances, diameters and
+           radii. For a PDF or a picture you set the scale once, from a
+           length you know.
+Not supported: DWG. The only DWG reader that runs inside a web page is
+           released under the GPL licence, which RaD-CaD does not use. Save the
+           drawing as DXF or PDF in your CAD program. The app says so when you
+           open a DWG.
 
 YOU NEED
 - an iPhone with iOS 16.4 or later
@@ -22,10 +35,12 @@ PART 1. PUT THE FILES ON A WEB PAGE (once)
 3. Name it radcad. Choose Public (free web pages need a public repository).
    Turn on "Add a README file". Tap Create repository.
 4. In the repository tap Add file, then Upload files, then choose your files.
-   Open the unzipped folder, tap Select, Select All, then Open. All 8 files
+   Open the unzipped folder, tap Select, Select All, then Open. All 10 files
    must be there: index.html, sw.js, manifest.webmanifest, icon-192.png,
-   icon-512.png, apple-touch-icon.png, THIRD-PARTY-NOTICES.txt and this
-   guide. The big file (13 MB) takes a minute. Then tap Commit changes.
+   icon-512.png, apple-touch-icon.png, oc-engine.bin, oc-ocr.bin,
+   THIRD-PARTY-NOTICES.txt and this guide. Two files are big (index.html
+   and oc-engine.bin, 14 MB each), so this takes a few minutes. Keep Safari
+   open until the upload finishes. Then tap Commit changes.
 5. Tap Settings, then Pages (under "Code and automation"). Under "Build and
    deployment" set Source to "Deploy from a branch", Branch to main, folder to
    "/ (root)", and tap Save.
@@ -34,36 +49,441 @@ PART 1. PUT THE FILES ON A WEB PAGE (once)
 
 PART 2. INSTALL
 7. Open the address in Safari. Wait until RaD-CaD shows its sample part.
-   The first load is about 13 MB.
+   The first load is about 14 MB.
 8. Tap Share (the square with an arrow), then Add to Home Screen, then Add.
 9. Open RaD-CaD from the Home Screen. Keep it open for half a minute the
-   first time with internet on, so it can store itself for offline use.
+   first time with internet on. Then open Panels, then "Offline and storage".
+   It must say "Ready for offline use: the app is stored on this device".
+10. Download the two optional parts, once each, with internet on (best on
+   Wi-Fi). They are what makes editing and reading engravings work on the
+   phone, and after the download they work with no connection:
+   - Editing engine (14 MB): open Panels, then "AI box", and tap "Download
+     engine". It shows the percentage. Keep the page open until it says
+     the engine is ready.
+   - Text reader (4 MB): open Panels, then "Engraving", and tap "Download
+     text reader".
+   The app keeps them in its own storage. A new version of the app does not
+   download them again. "Remove it from this device" frees the space.
+
+PART 3. TEST IT IN AIRPLANE MODE (once, about 15 minutes)
+The app has a self-test for this. It checks the things it can check itself.
+The steps below are the ones only you can do:
+11. In RaD-CaD open Panels, "Offline and storage", and tap "Run offline
+    self-test". Every line must say PASS. A WARN about storage is normal
+    (see "Keep data on this device" below), and INFO lines are only notes.
+    The lines "Editing engine" and "Text reader" must say PASS: if they say
+    "Not downloaded yet", do step 10 first.
+12. Turn on Airplane Mode and switch Wi-Fi off.
+13. Restart the iPhone.
+14. Open RaD-CaD from its icon. It must start with no connection.
+15. Open a .step, a .x_t and a .x_b file from the Files app (the sample part
+    works too). Rotate, cut, measure (distance, diameter, centre to centre,
+    angle, mid-points).
+16. Open a .pdf, a .dxf and a picture in the 2D panel. Measure on them.
+17. Open Panels, "Saved files and projects". Tap "Save project". Close the
+    app completely (swipe it away) and open it again. Tap "Continue". Your
+    measurements, notes and colours are still there.
+18. Tap "Export" next to a saved file and choose Save to Files. Open the Files
+    app and check the file is there.
+19. Editing, still in Airplane Mode: open a STEP file that has a fillet. Open
+    Panels, "AI box". Tap Check editing engine: it must say PASSED (the first
+    start takes several seconds, the engine unpacks 50 MB). Tap the fillet
+    to mark it, type "change the marked radius to 0.5 mm" and tap Plan, then
+    Apply. The part changes and the fillet is marked. A yellow note with an
+    arrow appears on the changed fillet and says what changed. Tap Undo: the
+    old part and its notes come back. If the app closes by itself, tell Claude which iPhone model
+    you have and which file it was.
+20. Engraving, still in Airplane Mode: open a STEP file with engraved letters
+    or numbers. Open Panels, "Engraving", choose Read engraving and tap on
+    or next to the text. The text appears in the list.
+21. Back in "Offline and storage": "Requests that reached another site" must
+    still say none. Tap "Run offline self-test" again. Tap "Copy report" and
+    send the text to Claude if any line is not PASS.
 
 USING IT
 - Open: the blue Open button at the top. Pick a file from Files (iCloud Drive
-  or On My iPhone). X_T files (.x_t) are read by the built-in reader in a
+  or On My iPhone). X_T and X_B files are read by the built-in reader in a
   second or two. If some faces cannot be read the app says how many.
+- Saved files and projects (Panels, then the Library icon). "Keep files I
+  open" is on by default on the phone: every file you open is also stored
+  inside the app, so you can open it again without finding it in Files. Files
+  with the same content are stored once. "Save project" stores the view,
+  units, material, raw stock, cut, origin, colours, measurements and notes of
+  the open file under a name. The app also saves your place when you leave it,
+  and shows "Continue: file name" on the start screen.
+- Back up everything: "Back up everything to a file" makes one .rcbak file.
+  Choose Save to Files. "Restore from a backup" reads it again, also on
+  another iPhone or after deleting the app. Nothing is sent anywhere, and
+  there is no cloud copy. If you never make a backup, a deleted app or a
+  cleared Safari storage loses the saved files.
+- Keep data on this device: iOS may clear the storage of a web page when the
+  phone is nearly full. In "Offline and storage" tap "Keep data on this device"
+  to ask iOS not to. iOS decides; the button says what it answered.
+- AI box: click a fillet or a hole to mark it (a second tap on another face
+  with "+ Faces" on marks more), then describe the change, for example
+  "change the marked radii to 0.5 mm", and tap Plan, then Apply. The box
+  changes the exact solid (not the mesh) with the editing engine you
+  downloaded in step 10. It works with no connection. The first change after
+  starting the app takes several seconds, because the engine unpacks 50 MB;
+  the next ones are quicker. A large part can take a minute or more. Tap
+  Cancel to stop: the model stays as it was. Every change can be undone. The
+  edited model is a new STEP file: colours and GD&T of the original are not
+  carried into it. The engine stops by itself after 90 seconds of no use and
+  when you leave the app, to give the memory back.
+- AI box notes: after a change the box adds a note with an arrow on the
+  changed face. The note says what changed, for example "Fillet radius
+  changed from R1.00 to R0.50 mm." Choose the language of the note, English
+  or Hebrew, with the switch next to the tick "Add a note with an arrow that
+  describes the change". The switch is in the plan card, in the Done card
+  and in the AI box panel. In the Done card it also rewrites the note that was
+  just made (a note you edited by hand is left as you wrote it). Untick the
+  box for no note; "Add note" in the Done card makes one afterwards. The
+  app remembers both choices. A note is an ordinary note: drag it to move it,
+  double-tap it to edit it. Notes are kept when the model changes and come back
+  with Undo and Redo. Measurements and GD&T are still cleared, because the
+  shape changed. The language switch changes the text of the notes only; the
+  AI box's own messages stay in English.
+- Engraving: Panels, "Engraving". After the text reader is downloaded (step
+  10) tap Read engraving and then the letters on the model. "Find all" looks
+  for every engraved text. A note whose arrow points at engraving gets its
+  text.
 - Save: DXF drawings, snapshots and CSV tables open the iPhone share sheet.
   Choose Save to Files.
-- Your CAD files never leave the phone. The web page only holds the viewer.
+- PDF drawing check: Panels, then Drawing check, then Open PDF drawing. Use a
+  PDF exported from CAD (a scan has no text to read). Numbers in the title
+  block and tables, thread callouts, GD&T, surface finish and item numbers are
+  skipped and listed with the reason. Tap a skipped line to compare it anyway.
+  Every compared dimension gets a balloon (a number in a circle), the same
+  number in the list, on the drawing and on the 3D part. Skipped lines show an
+  empty dashed circle. Angles are read in the usual forms (45, 45.5,
+  45 30', 30', tolerances such as +-0.5, TYP, REF, BASIC, MAX, MIN) and are
+  matched to slanted faces, cones, countersinks, hole axes and bolt circles.
+- Dimensions on the drawing, "To drawing" (3.15.0): you choose what goes on
+  the drawing. The app no longer suggests missing dimensions. Open a PDF
+  drawing in Panels, Drawing check. Measure on the model (Distance,
+  Diameter, Face to face, Lines, or tap a face) and press "To drawing". The
+  button is in the list "From the model" inside the Drawing check card (the
+  selected face and the last measurements), in the Dims card on each
+  measurement, and as "Add to drawing" in the Selected card. It works for the
+  distance between lines, arcs, faces or holes, the diameter of a hole or
+  boss, a fillet radius, a chamfer and an angle. The dimension is drawn into
+  ONE view of the drawing: the main view where it shows clearly (a hidden
+  bore is refused), otherwise a section view of the drawing. For a section
+  view the app cuts the model and matches the cut to the hatched section on
+  the page, at any scale. The cut has to pass through a main plane of the
+  part. It uses the style of the dimensions already on the drawing (text
+  height and font family, number format, arrows, line widths). The button
+  then says "On drawing"; tap it again to take the dimension off. In the
+  list "Dimensions added to the drawing" you can change the text (for
+  example "4x R1"), tap "Place..." to put it by hand (tap the feature, then
+  where the text should stand), or tap the cross to remove it. "Style of the
+  new dimensions" changes text height, arrow size, line width, decimals and
+  font. The dimensions show in the drawing window (View drawing). "Save
+  drawing as PDF" writes a new PDF: the original page is kept as it was and
+  the new dimensions are added as vector lines and text in a new revision of
+  the file. A PDF that is encrypted cannot be changed: save an unprotected
+  copy from the CAD program. The new text uses the closest standard font
+  (Helvetica, Times or Courier), not the font of the drawing itself, and a
+  new dimension carries a tolerance only if you add one (see below), so
+  otherwise the general tolerance of the drawing applies to it. When the
+  model changes, the added dimensions are dropped. Check every added
+  dimension on the drawing before you release it.
+- Tolerances on the added dimensions (3.16.0): each dimension in the list
+  "Dimensions added to the drawing" has a tolerance menu under it. Choose
+  Bilateral (a plus value over a minus value), Symmetric (one plus-or-minus
+  value), Limits (the two limit values, one over the other), MAX or MIN.
+  For the first three, type the values in the boxes; the button next to a
+  box changes plus and minus (you can also type the sign in the box). The
+  app never fills in a tolerance for you: nothing is drawn until you have
+  typed the values, a 0 counts as a value, and a pair that cannot be right
+  (the upper value below the lower one, both values the same) is refused
+  with a message. Bilateral puts the two values one over the other beside
+  the number in a smaller size, Limits writes the two limit values one over
+  the other, as on a drawing made in a CAD program. The values are drawn as
+  you typed them, in the unit of the drawing: when you switch between mm
+  and inch the typed values are cleared, so a number typed for millimetres
+  is never drawn as inches. A dimension that you placed by hand is drawn
+  again between the same two points when you change its text or tolerance.
+  Where an extension line has to cross the text of another dimension, the
+  line is cut open around the text. When a saved PDF is read again, these
+  tolerances are understood; MAX and MIN dimensions are left out of the
+  comparison on purpose, like other dimensions that have no single value to
+  check against the model.
+- Depth of counterbores and countersinks (3.19.0): a hole with a counterbore
+  or a countersink now shows how deep it is. In the centre label of the hole
+  the first line is the hole, for example "Ø6.00"; then comes one line for each
+  counterbore, "⌴Ø10.00 ↧4.00" (Ø10 and 4 mm deep), and for each countersink,
+  "⌵Ø12.00×90° ↧3.00" (Ø12 at the surface, 90 degrees, 3 mm deep). A hole
+  with two steps shows both. The depth is measured along the hole, from the
+  surface to the shoulder of the counterbore or to the small end of the
+  countersink. A small chamfer on the edge of a hole is not written in the
+  label. The three symbols are drawn by the app itself and need no font on
+  your phone. With the Ø tool, tap the wall of a counterbore or
+  the cone of a countersink: you get its diameter (and the angle of a
+  countersink) and a second dimension for the depth, with a line drawn over
+  the depth. Each can be deleted alone. The face card shows the same numbers.
+  On a small screen the labels of holes that are close together cover each
+  other at the first zoom: zoom in, or tap a label, to bring it to the front.
+  In "To drawing" a depth is placed in a view where both of its ends are lines
+  you can see, usually a section view through the hole. If no view of the
+  drawing shows it clearly, the app says so and adds nothing. The drawing
+  check reads callouts like "⌵Ø12 × 90° ↧3" and "⌴Ø10 ↧4" and compares the
+  depth with the model; a depth that does not fit is marked and the app says
+  what the model has. In the PDF that you save, the symbols are written with
+  plain letters ("CSK Ø12 × 90°") and a depth is a plain length such as "3".
+- Distances: Lock, Dots and deleting hole notes (3.20.0). When you measure a
+  distance, the Lock chips at the top set what is measured. Auto finds two points
+  that lie along the horizontal or the vertical of the view (X and Y in the TOP
+  view) and measures along it; Aligned is the plain straight distance; H and V
+  force the horizontal or vertical part, with a dashed line to the second point.
+  Dots divides every line and arc into 3 to 40 equal parts (type any number from
+  2 to 40); the ends and the midpoint can always be picked, with the Distance,
+  Angle and Lines tools. A distance that you send "To drawing" keeps its
+  direction. Tap a line of a hole, counterbore or countersink note, then Delete,
+  to remove it; Show/Hide brings them back. The drawing check leaves out
+  threads, text in notes and numbers that the model has no value for.
+- Holes, bosses and pins that a CAD file writes as two or three faces (3.18.0):
+  many CAD programs save a round hole, boss or pin as two half faces with a
+  seam line between them. RaD-CaD now joins faces that are pieces of the same
+  cylinder, cone, ball or ring (a fillet round a boss) and touch along an
+  edge. A tap selects, paints and measures the whole round, the diameter is
+  shown as a diameter and not as a radius, the seam line is not drawn, and
+  the face card says "Joined: one face made of 2 pieces in the file". Faces on
+  different axes are never joined, so a slot, a counterbore, a keyhole, a
+  figure-8 hole and a cross hole stay as they are. Two pieces of one hole that
+  meet end to end (for example a hole through two plates that were joined) are
+  joined too. The AI box changes the diameter of such a hole as one hole, also
+  when the file wrote it as three or more pieces (before 3.18.0 a hole of three
+  pieces was refused as "a fillet, not a hole"). Old notes files (GD&T) are
+  placed again by the point they were saved at, so they still land on the right
+  face.
+- Round faces cut at uneven angles, small chamfers (3.18.1): the joining of
+  3.18.0 now also works when a CAD file cuts a round face at uneven angles, into
+  very thin pieces, or when the round is the cone of a small chamfer (an edge
+  break of a fraction of a millimetre), a ball end or a ring-shaped fillet. A
+  very narrow strip of a cone is read as a cone and not as a ball, so a small
+  chamfer no longer shows up as a "concave fillet" in the feature list. The
+  error log in the Offline card no longer records a harmless browser notice
+  ("ResizeObserver loop"), so it stays empty when nothing is wrong.
+- Damaged files and very long texts (3.18.1): a DXF drawing that holds an object
+  with a number that cannot be a number (for example 1e999) now opens without
+  that object, and the line under the drawing name says "not shown: 1 × object
+  with a broken number"; before, the size of the whole drawing was lost. A DXF
+  whose header has a variable with no value (a damaged file) now opens too. A
+  damaged X_T or X_B file is refused with "The file could not be read: its model
+  data is damaged, or it is written in a form this reader does not know yet", with
+  the technical text after it, and no longer with a bare program error. The AI box
+  refuses a text of more than 2,000 characters ("The request is too long") and no
+  longer slows down on a very long one.
+- Section cut through the middle (3.17.0): open the Section cut card. Under
+  the slider there are three buttons, TOP, FRONT and SIDE. Each one switches
+  the cut on and puts it exactly halfway between the two outer faces of the
+  part in that direction (the middle of the box that holds the part, not the
+  origin of the drawing). The readout says "(middle of the part)" and the
+  button stays lit while the cut is there. When you drag the slider with a
+  finger or the mouse it also snaps to the middle when you come close; the
+  arrow keys do not snap, so small steps stay possible.
+- X_T files from a newer Parasolid (3.17.0): a file whose schema is newer than
+  the ones the reader was checked on is now read as the newest known one
+  instead of being refused. The check badge then says "new schema" and the
+  details say which schema the file has. Compare the weight or one or two
+  dimensions with your CAD program the first time you use such a file. If a
+  file still cannot be read, the message names the program and the schema
+  key that saved it, and says to ask for a STEP file or an older Parasolid
+  version.
+- Measuring: while a measuring tool is on, a small triangle marks the middle
+  of a straight edge or an arc, next to the corners. Tap the triangle to
+  measure to that middle point. With the centre to centre or face to face
+  tool, choose Centres, Min or Max in the small switch at the top of the part.
+- Lines tool (3.14.0): measures from a line. Open the Tools sheet and tap
+  Lines. Tap a straight edge or an arc (it turns orange), or tap near its
+  middle to pick the middle point (the triangle). Then tap a second one: a
+  line, a middle point, a face or a hole. Two parallel lines give the
+  distance between them, two lines that cross give the angle between them,
+  skew lines give the shortest distance and the angle. A line and a face give
+  the distance, or the angle when they are not parallel. A middle point works
+  with a line, a face, a hole or another middle point. For a hole or an arc
+  use the Centres, Min or Max switch.
+- Show / Hide (3.14.0): the eye button in the Tools sheet opens a small menu
+  to show or hide the part origin, the three planes (TOP, FRONT, SIDE, each
+  alone or all together), the centre marks (Auto, Show or Hide) and the
+  notes. Nothing is deleted: hidden notes come back when you show them. A
+  snapshot shows only what is visible.
+- The list of fillets and chamfers in the left panel is hidden (3.14.0). Fillets
+  and chamfers are still found: Colour by, Fillets and chamfers, still paints
+  them, and the Drawing check still compares them.
 - It is a web app, so Files and Mail do not offer "Open in RaD-CaD". Use the
   Open button inside the app.
-- Binary Parasolid files (.x_b) are not supported: save the part as text X_T
-  or STEP in your CAD program.
+
+BIG FILES AND MEMORY
+The phone has far less memory than a PC. The app warns before it opens a
+STEP, IGES or X_T file over 40 MB and an STL over 250 000 triangles, and gives
+an "Open anyway" button. If iOS runs out of memory the app tries once more
+with a coarser mesh and, if that fails, says so in plain words instead of
+closing. Very large assemblies are best opened on the PC.
+The editing engine is the biggest thing the app runs. In a desktop browser it
+added about 0.6 GB while it started and worked. An iPhone with 4 GB of memory
+or less may not manage that with a big model open: close other apps first,
+and edit smaller parts. If iOS closes the app during a change, the app notices
+the next time you open it and asks you to press "Try again" before it starts
+the engine again. Nothing is lost except the change that was running and any
+work you did not save.
+
+STL FILES
+An STL is only a mesh. The app finds flat faces exactly and recognises holes
+and fillets approximately. Measurements on flat faces are reliable; check
+round features against the drawing.
+
+WHAT THE iPHONE APP CANNOT DO
+- Export a 3D PDF (Windows only).
+- Read a scanned drawing. The drawing check reads the text inside a PDF, so it
+  needs a PDF exported from CAD. This is the same on Windows. The text reader
+  is only used for engraved text on the 3D model.
+- Edit a model that is not made of solids (a surface model with gaps), or
+  change things other than fillet radius, removing a fillet and hole
+  diameter. The box says so in plain words.
+- Open DWG (see above).
+- Parasolid itself is not part of the app. It reads the published X_T and X_B
+  formats with its own reader, so it shows the part but does not run
+  Parasolid operations on it.
 
 UPDATING
 Upload a new set of files the same way (same names replace the old ones).
-The app picks up the new version the next time you open it with internet on:
-close it fully and open it twice.
+Close the app fully and open it with internet on. In "Offline and storage"
+tap "Check for a newer version". This is the only action that uses the
+internet (besides the two downloads in step 10), and only when you tap it.
+Your saved files and projects stay, and so do the editing engine and the text
+reader: a new version of the app only asks for them again if their files
+changed (the AI box and Engraving panels say so).
 
 IF SOMETHING GOES WRONG
 - No "Upload files" entry: tap the three dots next to Add file, or open the
   repository in Safari with "Request Desktop Website" (the aA button).
 - The page shows 404: Pages needs a minute, and the repository must be Public.
   Check Settings, Pages, that Source is "Deploy from a branch" and main.
-- The picker greys out an X_T file: tap Browse at the bottom of the picker
-  and pick it from there.
+- The picker greys out an X_T or X_B file: tap Browse at the bottom of the
+  picker and pick it from there.
+- The app does not start offline: open it once with internet on, wait for
+  "Ready for offline use", and try again. "Offline and storage" has an error
+  log you can copy and send to Claude.
+- "The server did not have oc-engine.bin" (or oc-ocr.bin): that file was not
+  uploaded to the repository. Upload it next to index.html (Part 1) and try
+  again.
+- "The downloaded file is not the editing engine file that this version
+  expects": the oc-engine.bin in the repository is from another kit. Upload
+  the one from this kit.
+- "There is not enough free storage": free some space on the iPhone and
+  tap Download again.
+- The AI box says the app closed during the last change: iOS ran out of memory.
+  Close other apps, restart the app, open a smaller model and press Try again.
 - A part opens but looks wrong: take a screenshot and tell Claude.
 
-Not tried on a real iPhone: this app was tested in a desktop browser that
-imitates an iPhone, not in iPhone Safari itself.
+NOT TRIED ON A REAL iPHONE
+This app was tested in a desktop browser that imitates an iPhone, with the
+network switched off, not in iPhone Safari itself. The self-test and the
+steps in Part 3 are how you check it on your phone. Until you have done them,
+treat every feature as "works in the test browser, not yet confirmed on the
+iPhone".
+This applies most to the two parts added in 3.10.0. The editing engine and the
+text reader give the same answers as the Windows ones in the test browser (36
+of 36 edit checks and a real part, and 12 of 12 pictures read), but iPhone
+Safari runs WebAssembly in its own way, and how much memory the engine needs
+on an iPhone is not known. Steps 19 and 20 are the first real test.
+The notes that the AI box adds (3.12.0) were checked the same way, in the test
+browser, in English and Hebrew, on the phone layout as well. The Hebrew text
+shows right to left in the note; if it looks wrong on your iPhone, send a
+screenshot.
+The Lines tool, the Show / Hide menu and the hidden fillets list (3.14.0)
+were tested in the test browser on the desktop and the phone layout (taps
+included). They have not been tried on an iPhone itself.
+Putting dimensions on a drawing with "To drawing" (3.15.0) was tested on
+drawings made for the test, in the test browser: ten drawings with hole
+diameters, radii, chamfers and hole-to-hole distances, three with a hatched
+section view (also at a different scale from the main views), pages turned
+by 90 and 270 degrees, placing by hand, saving and reading the saved PDF
+again, and the phone layout with taps. It has not been tried on a real CAD
+drawing yet, and not on an iPhone. The placing is a set of rules, not magic:
+when the bore has no room, an extension line can cross the hatching, and a
+dimension that cannot be placed says so and offers "Place...". If a
+dimension lands in a bad place, remove it and place it by hand, and send a
+screenshot with the PDF if you can.
+The middle cut (3.17.0) was tested in the test browser on a part placed far
+from the origin: the cutting plane passes through the middle of the part for
+TOP, FRONT and SIDE, the cut face is drawn, the slider snaps and the arrow
+keys do not, and the phone layout works with taps (buttons at least 30 px).
+It has not been tried on an iPhone. The new-schema rule for X_T files was
+tested on your two X_T files with their schema family changed to numbers that
+the reader does not know, in the reader that runs in the browser; the results
+were identical to the unchanged files. It has not been tried on a file saved by
+a newer Parasolid, because no such file was available.
+The joining of round faces (3.18.0) was tested in the test browser and in
+Node on parts made for the test: holes, a boss and a pin cut into two and
+three pieces, a countersink, a ball end, two ring-shaped fillets, a hole that
+is a stack of two pieces, an oblique hole far from the origin, a tiny part and
+a large one, each with a fine and a coarse mesh. A tap on the wall of a hole or
+boss from opposite sides selects the same face, the highlight and the paint
+cover the whole round, the diameter reads as a diameter, and slots, keyholes,
+counterbores, figure-8 holes and cross holes were not joined. The AI box edit
+was run through the real editing engines (the Windows one and the one that runs
+in the page) on the holes of these parts, once with the hole written whole and
+once written in pieces: the same result every time. It has not been tried on
+your own part with the half-round hole, and not on an iPhone.
+Version 3.18.1 was looked for bugs with parts made at random for the test: 1,056
+of them (holes, bosses, countersinks, domes, counterbores, small chamfers,
+slotted and flatted bosses), each written once whole and once with the round
+faces cut into pieces, equal halves or uneven angles. Before the change 434 of
+them read differently when cut; after it 3 do: two with a tiny feature (a dome of
+0.3 mm on a part of 16 mm, a tiny chamfer ring) and one with a very wide
+countersink cut into five uneven pieces. 140 of these
+parts are now a fixed regression test, and it passes. On the memory-saving
+coarse mesh, which is only a fall-back, thin pieces can stay apart. The kind of
+surface (plane, cylinder, cone, ball) is the same as before on every one of the
+23,375 faces in the STEP files on the test computer, your two X_T files (as
+converted) included. Random clicking in the test browser, 12
+sessions of 220 actions in the desktop and the phone layout with a file of each
+kind opened first, gave no error from the page and no request to another host.
+The readers were also fed damaged files made from your two X_T files, their X_B
+copies, an STL, DXF drawings and mails (about 10,000 files with bytes changed,
+numbers replaced by extreme ones, pieces cut out or repeated), 280,000 random
+pieces of dimension text and prompts, and 3,000 random pages of drawing text:
+nothing hung and nothing crashed; the damaged DXF files, the X_T and X_B messages
+and the very long prompt were the three things changed. It has not been tried on
+an iPhone.
+Depth of counterbores and countersinks (3.19.0) was tested in the test browser
+on plates made for the test: a counterbore, countersinks of 90 and 82 degrees, a
+blind hole with a counterbore, a counterbore on one side with a countersink on
+the other, a hole with two counterbore steps, a hole with a small chamfer on its
+edge and a plain hole, each written whole, cut into pieces and turned and moved in
+space: the labels, the diameter and depth dimensions with their depth line, the
+face card and the deleting of each dimension alone matched the values that the
+parts were made with. On drawings made for the test (a counterbore Ø20 and 10 mm
+deep, and a countersink with a counterbore on one plate, each on three drawings
+made in different styles) the depth was placed in the section view, the PDF was
+saved, checked with a PDF tool and read again, and every dimension read as
+matching.
+Callouts with a wrong depth were marked, with the depth of the model named. On
+the 63 CAD files on the test computer (147 holes, 24 with a counterbore, 15 with a
+countersink and 4 with a small edge chamfer) nothing came out in a way that was
+not expected, and the labels of holes without a counterbore or countersink are as
+before. Your two X_T files have no counterbore or countersink, so their labels
+are as before. The older tests were run again on the 3.19.0 page. One check of
+the face-joining test failed once, because it read the sample part that the page
+opens at start; the test now waits for the sample part and passes. It has not
+been tried on an iPhone, and not on a drawing from a real CAD program.
+Distances with Lock and Dots (3.20.0) were tested in the test browser, on the
+computer layout and on the phone layout, on a plate made for the test: dots on
+lines and arcs for 3 to 40 parts and their positions, the midpoint of even and
+odd counts, Auto, Aligned, H and V in the TOP, FRONT, RIGHT and iso views, the
+Lines and Angle tools, and a locked distance placed on a generated drawing.
+Deleting hole notes and the drawing check without threads and notes were tested
+in the same way. The older tests were run again; nine checks in three of them
+expected the old list of skipped numbers and were changed. It has not been tried
+on an iPhone.
+Tolerances on the added dimensions (3.16.0) were tested on nine drawings made
+for the test, in the test browser, two of them also turned by 90 and 270
+degrees: bilateral, symmetric, limits, MAX and MIN on hole diameters, radii,
+chamfers, countersinks, distances and a hatched section view, placing by
+hand, typing with the keyboard, taps on the phone layout, saving the PDF,
+checking the file with a PDF tool and reading it again. It has not been tried
+on a real CAD drawing yet, and not on an iPhone. Check the tolerance of every
+dimension on the drawing before you release it.
