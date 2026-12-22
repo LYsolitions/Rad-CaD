@@ -1,4 +1,4 @@
-RaD-CaD 3.20.0 on your iPhone, with no computer
+RaD-CaD 3.21.0 on your iPhone, with no computer
 ===============================================
 
 WHAT THIS IS
@@ -242,6 +242,17 @@ USING IT
   direction. Tap a line of a hole, counterbore or countersink note, then Delete,
   to remove it; Show/Hide brings them back. The drawing check leaves out
   threads, text in notes and numbers that the model has no value for.
+- Toolbars, McMaster links and centre marks (3.21.0). The bottom bar (View,
+  Tools, Panels, Info) and the panel that slides up from it are the same when
+  you hold the phone upright or on its side, with larger icons and labels; the
+  chosen button is filled in colour. Centre marks are hidden when the app starts:
+  turn them on in Show/Hide, Centre marks (On, or Auto to show them only with a
+  measuring tool). For a fastener without a part number the McMaster-Carr link
+  now carries the words of the fastener (type, size, length) in the address, and
+  a Category button opens the McMaster page for that kind of fastener. The
+  address format of McMaster's own search could not be checked from here, so if a
+  link opens the wrong page, use Copy search text and paste it into the McMaster
+  search box. A part number still opens that exact product.
 - Holes, bosses and pins that a CAD file writes as two or three faces (3.18.0):
   many CAD programs save a round hole, boss or pin as two half faces with a
   seam line between them. RaD-CaD now joins faces that are pieces of the same
@@ -479,6 +490,10 @@ Deleting hole notes and the drawing check without threads and notes were tested
 in the same way. The older tests were run again; nine checks in three of them
 expected the old list of skipped numbers and were changed. It has not been tried
 on an iPhone.
+Toolbars in portrait and landscape, the McMaster links and the centre-mark default (3.21.0) were tested in
+the test browser, on a phone-sized screen held upright and on its side: the four bottom buttons and all four
+sheets, and the link text for a screw, a nut, a washer and a pin. The older tests were run again. None of it
+has been tried on an iPhone, and the McMaster links were not opened on McMaster's site.
 Tolerances on the added dimensions (3.16.0) were tested on nine drawings made
 for the test, in the test browser, two of them also turned by 90 and 270
 degrees: bilateral, symmetric, limits, MAX and MIN on hole diameters, radii,

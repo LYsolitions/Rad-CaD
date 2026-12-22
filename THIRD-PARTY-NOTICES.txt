@@ -84,6 +84,10 @@ CODE WRITTEN FOR RaD-CaD (no third-party code in it)
   countersinks, and leaves out of the drawing check the threads, the dimensions
   in notes and the numbers that the model cannot show. It is code written for
   RaD-CaD and adds no component.
+  Version 3.21.0 changes the links to McMaster-Carr, hides the centre marks
+  until they are turned on, and lays out the toolbars the same way when the
+  screen is held upright or on its side. It is code written for RaD-CaD and
+  adds no component.
 
 NOT INCLUDED, ON PURPOSE
   Parasolid itself. Parasolid is the modelling kernel of Siemens Industry

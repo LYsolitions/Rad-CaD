@@ -585,14 +585,25 @@ html.phone #status{left:10px;right:auto;bottom:10px;transform:none;max-width:cal
 html.phone #triad{right:8px;bottom:8px;width:72px;height:72px}
 html.phone .lbl{font-size:13px;padding:3px 8px}
 html.phone .lbl.ctrlbl{font-size:12px;padding:6px 9px;transform:translate(10px,-110%)}html.phone .lbl.ctrlbl .cl{padding:4px 2px}
+/* 3.21.0: the same toolbars in portrait and landscape: a bar at the bottom, and the panel slides up from it. In landscape the bar is lower and the panel shows more buttons per row. */
+html.phone #dock{background:var(--panel);border-top:1px solid var(--line);box-shadow:0 -2px 10px rgba(0,0,0,.14)}
+html.phone #dock button{color:var(--fg);font-size:12px;min-height:54px}
+html.phone #dock .ic{width:27px;height:27px}
+html.phone #dock button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg)}
+html.phone #ribbon .rgl,html.phone aside.r .rail .tb{color:var(--fg)}
+html.phone #ribbon .rgl{font-size:12px;font-weight:700;letter-spacing:.04em}
+html.phone #ribbon .tb{border:1px solid var(--line);font-size:12px;font-weight:600}
+html.phone #ribbon .tb:not([aria-pressed="true"]){background:var(--panel)}
+html.phone #ribbon .tb[aria-pressed="true"]{border-color:var(--accent)}
 @media (orientation:landscape){
-  html.phone .app{grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr)}
-  html.phone .top{grid-column:1/-1;grid-row:1;min-height:38px;padding-top:max(4px,env(safe-area-inset-top,0px));padding-bottom:4px}
-  html.phone #dock{grid-column:1;grid-row:2;flex-direction:column;justify-content:flex-start;padding:6px 6px max(6px,env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px));border-top:0;border-right:1px solid var(--line);overflow-y:auto}
-  html.phone #dock button{flex:0 0 auto;width:58px;min-height:54px}
-  html.phone main{grid-column:2;grid-row:2;flex-direction:row}
-  html.phone aside.l,html.phone aside.r{flex:0 0 min(340px,46vw);width:min(340px,46vw);max-height:none;border-top:0;border-left:1px solid var(--line);padding-right:env(safe-area-inset-right,0px)}
-  html.phone #ribbon{grid-column:3;grid-row:2;width:min(340px,46vw);max-height:none;border-top:0;border-left:1px solid var(--line);padding-right:max(8px,env(safe-area-inset-right,0px))}
+  html.phone .app{--shh:42vh}
+  html.phone .top{min-height:38px;padding-top:max(4px,env(safe-area-inset-top,0px));padding-bottom:4px}
+  html.phone #dock{padding-top:3px;padding-bottom:max(3px,env(safe-area-inset-bottom,0px))}
+  html.phone #dock button{min-height:42px;flex-direction:row;gap:8px;font-size:13px}
+  html.phone #dock .ic{width:24px;height:24px}
+  html.phone #ribbon .tb{flex:0 0 calc(16.66% - 4px);min-height:46px;padding:4px 2px 3px;gap:2px}
+  html.phone aside.r .rail .tb{min-height:46px}
+  html.phone #measBars{top:44px}
 }
 </style>
 
@@ -9636,6 +9647,7 @@ function lookNormal(){
 function lookAtCut(){ if(!S.sec.on){ setStatus('Switch the section cut on first'); return } fitView(null,clipPlane.normal.clone().negate()) }
 function setTool(t){
   S.tool=t; if(typeof ctrRender==='function'&&S.ctr) setTimeout(ctrRender,0); S.pend=[]; setOverlay('pend'); S.edgeHover=null; S.midActKey=''; edgeDraw(); updateSnap([]); updatePreview(); setMidHints([]); scheduleTouchHints(); mmChip(); ptChip(); showLock(null); setSeg('#tools','t',t); setStatus(TOOLHINT[t]); canvas.style.cursor=t==='select'?'default':'crosshair'; if(t==='section') $('#secCard').open=true; if(t==='paint') $('#paintCard').open=true;
+  if(S.ctrOff&&(t==='c2c'||t==='dia')) setTimeout(()=>{ if(S.tool===t&&S.ctrOff) setStatus('Centre marks are hidden. Turn them on in Show/Hide, Centre marks (On or Auto).') },40)
 }
 window.addEventListener('keydown',e=>{
   if((/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.type!=='checkbox')||document.activeElement.isContentEditable) return;
@@ -10156,7 +10168,7 @@ function pickDimAt(e){
 /* ---------- Notes: text box with an arrow to a feature, surface or edge ---------- */
 const NOTE_FONTS=['Arial','Segoe UI','Tahoma','Verdana','Calibri','Times New Roman','Georgia','Courier New','Comic Sans MS','Impact','David','Miriam','Narkisim','Rod','FrankRuehl'];
 const NOTE_PHRASES=['נא למסך את האזור המסומן','נא לבצע צביעה באזור המסומן.','נא לשנות לרדיוס Rxx'];
-S.notes=[]; S.notesOn=true; S.planeOn={top:false,front:false,side:false}; S.ctrOff=false; S.selNote=null; S.noteArm=null; S.noteDef={font:'Arial',size:16,color:'#111111',line:'#d4161c',bg:'#fff8d6',bold:false,italic:false};
+S.notes=[]; S.notesOn=true; S.planeOn={top:false,front:false,side:false}; S.ctrOff=true;   /* 3.21.0: centre marks start hidden; Show/Hide > Centre marks turns them on */ S.selNote=null; S.noteArm=null; S.noteDef={font:'Arial',size:16,color:'#111111',line:'#d4161c',bg:'#fff8d6',bold:false,italic:false};
 let noteSeq=0;
 const noteSvg=document.createElementNS('http://www.w3.org/2000/svg','svg'); noteSvg.id='noteSvg'; labelsEl.insertBefore(noteSvg,labelsEl.firstChild);
 const noteStack=f=>'"'+f+'", Arial, "Segoe UI", sans-serif';
@@ -11098,7 +11110,9 @@ function geomFastener(p){
 function mcLink(r){
   if(r.pn) return {url:'https://www.mcmaster.com/product/'+r.pn,label:'McMaster-Carr '+r.pn,exact:true};
   const base={screw:r.head==='hex'?'metric-bolts/':r.head==='set'?'metric-set-screws/':r.head&&r.head!=='round'&&r.head!=='pan'?'socket-head-screws/':'screws/system-of-measurement~metric/',nut:'metric-nuts/',washer:'washers/',pin:'dowel-pins/system-of-measurement~metric/'}[r.kind];
-  return {url:'https://www.mcmaster.com/products/'+(base||'fasteners/'),label:'Similar on McMaster-Carr',exact:false};
+  /* no part number: McMaster's search takes the words in the address, so the link searches for the fastener itself (type, size, length) */
+  const words=mcSearchText(r).replace(/,/g,' ').replace(/[^A-Za-z0-9.]+/g,' ').trim().toLowerCase().replace(/ +/g,'-');
+  return {url:'https://www.mcmaster.com/'+(words||base||'fasteners/'),label:'Search McMaster-Carr for this',exact:false,fallback:'https://www.mcmaster.com/products/'+(base||'fasteners/')};
 }
 function mcSearchText(r){
   const kind={'Socket head cap screw':'Socket Head Screw','Button head socket screw':'Button Head Screw','Countersunk socket head screw':'Flat Head Screw','Hex nut':'Hex Nut','Plain washer':'Flat Washer','Cylindrical (dowel) pin':'Dowel Pin'}[r.name]||r.name.replace(/\s*\(.*\)/,'');
@@ -11154,7 +11168,7 @@ function renderFast(){
       <div class="fs">${esc(sub.join(' · '))}${r.why&&r.est?'<br>Measured: '+esc(r.why):''}${r.note?'<br><b>'+esc(r.note)+'</b>':''}</div>
       <div class="fb"><button class="btn sm iso" type="button" data-fi="${gi}" aria-pressed="${isoSet===key}">Isolate${g.idx.length>1?' all':''}</button>
       <a class="btn sm mcl" href="${esc(r.mc.url)}" target="_blank" rel="noopener noreferrer">${esc(r.mc.label)}</a>
-      <button class="btn sm" type="button" data-q="${gi}">Copy search text</button></div></div>` }).join('');
+      <button class="btn sm" type="button" data-q="${gi}">Copy search text</button>${r.mc.fallback?`<a class="btn sm" href="${esc(r.mc.fallback)}" target="_blank" rel="noopener noreferrer">Category</a>`:''}</div></div>` }).join('');
 }
 $('#fastList').addEventListener('click',e=>{
   const gs=fastGroups(), a=e.target.closest('[data-fi]'), q=e.target.closest('[data-q]');
@@ -12324,7 +12338,7 @@ function stlParse(buf,opt){
 
 /* ---------- Offline: version, error log, local storage helpers, offline self-test, Offline panel ----------
    Everything here works on the device. Nothing is sent anywhere: the network guard in cspboot.js refuses requests to other sites. */
-const RC={version:'3.20.0',built:'2026-12-21 15:02'};
+const RC={version:'3.21.0',built:'2026-12-22 04:34'};
 const RCMODE=()=>window.cadHost?(window.cadHost.platform==='ios'?'iPhone app':'Windows app'):(window.matchMedia&&matchMedia('(display-mode: standalone)').matches||navigator.standalone?'Home Screen app':'Web page');
 /* ----- error log: the last errors, kept on the device only ----- */
 const ERRLOG={max:60,load(){ try{ return JSON.parse(localStorage.getItem('radcad.errlog')||'[]') }catch(_){ return [] } },
@@ -13091,7 +13105,7 @@ function aiOpen(on){
 
 
 /* expose for tests */
-window.__cad={lockFor,lockedDim,distDim,lockFoot,viewAxes,setLock,setDots,runDots,nearDots,screenDots,screenMidRuns,dotHint,showLock,ptChip,prevLine,ctrLines,ctrVisLines,ctrDeleteSel,ctrPick,ctrRestoreAll,ctrRender,setCtrHide,ctrKey,holeStack,holeEntryOfFace,holeExtras,ctrDetect,ctrText,ctrRefresh,coneDim,depthDim,ov,scene,centreOf,faceNearPoint,faceDist,clipPlane,secMiddle,dcSpec,dcTol,tolFlip,dcRebuildManual,dcTolChanged,showSelection,renderFrom,dcItems:()=>S.dc.items,dcToggleDim,dcToggleFace,dcAddItem,dcPlan,dcSecRegs,secView,secCut,secCands,dwItem,faceItem,diameterDim,dcRemoveItem,dcOn,dcReplan,viewBases,dcPdfBytes:cmpPdfBytes,dcPlaced:()=>S.dc.placed,dcVec,dcReg,computeMissing,startPlace,renderMiss,DAD,DPI,aiNoteText,aiTargetFor,aiRec,aiNoteSnap,aiSetLang,aiNoteAddLast,openFiles,FR,MAILP,FTY,OCE,OCR,linearDim,angleDim,addNote,recolor,getCam:()=>camera,getControls:()=>controls,LIB,PRJ,SET,hashBuf,V2,dxfRead,tiffDecode,getOcct,RC,DB,ERRLOG,offlineTests,AI,aiAsk,aiApply,aiSetMarks,aiOpen,aiBuildPlan,aiKind,aiDesc,aiSelectAll,aiStep,AIP,camera,engrClusters,readEngravingAt,scanEngravings,addNote,selectNote,removeNote,NOTE_PHRASES,togglePalette,selectDim,deleteSelected,pickDimAt,ACT,cmpLoadPdf,cmpReadPage,cmpRun,cadCatalog,parseDim,extractDims,mergeWords,DA,dimOn,dimSkip,toggleDim,fitDev,cmpCsv,cmpOpenViewer,isolateParts,restoreIso,showAllParts,identifyPart,parseFastText,geomFastener,stepProducts,runFastRecognition,fastGroups,buildDxf,dxfView,dxfOcclusion,DXF_VIEWS,S,parsePMI,addGdt,renderWeight,fitView,setTool,loadBuffer,setProjection,applyClip,secFacing,partOpen,snapAt,capTest,setOrigin,orgPts:()=>orgPts,selectGroup,addBBoxDims,faceFace,c2cDim,angleDim,cutAtFace,rawGeom,renderRaw,paintFace,setBg,snapshotCanvas,build3dPayload,hull2,minRect,minCircle,lookAtCut,pick,onClick,midHint,midAct,nearMids,screenMids,onHover,setDimMode,mmChip,circPair,setPlane,setPlanes,setNotesVisible,setCentreMode,shOpen,shClose,shSync,plnGroup,plnEls:()=>plnEls,pickLine,edgeDim,edgeClick,elOf,edgePts,edgeDraw,ptVisible};
+window.__cad={mcLink,mcSearchText,setCentreMode,ctrMode,ctrShown,lockFor,lockedDim,distDim,lockFoot,viewAxes,setLock,setDots,runDots,nearDots,screenDots,screenMidRuns,dotHint,showLock,ptChip,prevLine,ctrLines,ctrVisLines,ctrDeleteSel,ctrPick,ctrRestoreAll,ctrRender,setCtrHide,ctrKey,holeStack,holeEntryOfFace,holeExtras,ctrDetect,ctrText,ctrRefresh,coneDim,depthDim,ov,scene,centreOf,faceNearPoint,faceDist,clipPlane,secMiddle,dcSpec,dcTol,tolFlip,dcRebuildManual,dcTolChanged,showSelection,renderFrom,dcItems:()=>S.dc.items,dcToggleDim,dcToggleFace,dcAddItem,dcPlan,dcSecRegs,secView,secCut,secCands,dwItem,faceItem,diameterDim,dcRemoveItem,dcOn,dcReplan,viewBases,dcPdfBytes:cmpPdfBytes,dcPlaced:()=>S.dc.placed,dcVec,dcReg,computeMissing,startPlace,renderMiss,DAD,DPI,aiNoteText,aiTargetFor,aiRec,aiNoteSnap,aiSetLang,aiNoteAddLast,openFiles,FR,MAILP,FTY,OCE,OCR,linearDim,angleDim,addNote,recolor,getCam:()=>camera,getControls:()=>controls,LIB,PRJ,SET,hashBuf,V2,dxfRead,tiffDecode,getOcct,RC,DB,ERRLOG,offlineTests,AI,aiAsk,aiApply,aiSetMarks,aiOpen,aiBuildPlan,aiKind,aiDesc,aiSelectAll,aiStep,AIP,camera,engrClusters,readEngravingAt,scanEngravings,addNote,selectNote,removeNote,NOTE_PHRASES,togglePalette,selectDim,deleteSelected,pickDimAt,ACT,cmpLoadPdf,cmpReadPage,cmpRun,cadCatalog,parseDim,extractDims,mergeWords,DA,dimOn,dimSkip,toggleDim,fitDev,cmpCsv,cmpOpenViewer,isolateParts,restoreIso,showAllParts,identifyPart,parseFastText,geomFastener,stepProducts,runFastRecognition,fastGroups,buildDxf,dxfView,dxfOcclusion,DXF_VIEWS,S,parsePMI,addGdt,renderWeight,fitView,setTool,loadBuffer,setProjection,applyClip,secFacing,partOpen,snapAt,capTest,setOrigin,orgPts:()=>orgPts,selectGroup,addBBoxDims,faceFace,c2cDim,angleDim,cutAtFace,rawGeom,renderRaw,paintFace,setBg,snapshotCanvas,build3dPayload,hull2,minRect,minCircle,lookAtCut,pick,onClick,midHint,midAct,nearMids,screenMids,onHover,setDimMode,mmChip,circPair,setPlane,setPlanes,setNotesVisible,setCentreMode,shOpen,shClose,shSync,plnGroup,plnEls:()=>plnEls,pickLine,edgeDim,edgeClick,elOf,edgePts,edgeDraw,ptVisible};
 renderWeight(); renderGdtList(); readTokens(); setSeg('#disp','m','edges'); setSeg('#tools','t','select'); setSeg('.top','unit','mm'); resize();
 busy(true,'Loading viewer…');
 const toBuf=d=>d.buffer?d.buffer.slice(d.byteOffset,d.byteOffset+d.byteLength):d;
